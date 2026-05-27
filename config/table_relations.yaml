@@ -1,0 +1,12 @@
+- table: orders
+  query: "SELECT * FROM {table} WHERE order_id > {last_ID};"
+
+- table: customers
+  query: "SELECT DISTINCT c.* FROM customers c JOIN orders o ON c.customer_id = o.customer_id WHERE o.order_id > {last_ID} AND c.customer_id NOT IN (SELECT customer_id FROM orders WHERE order_id <= {last_ID});"
+  
+- table: products
+  query: "SELECT products.product_id , product_name, supplier_id, quantity_per_unit,  products.unit_price, units_in_stock, units_on_order, reorder_level, discount FROM products, orders, order_details WHERE orders.order_id >  {last_ID} AND orders.order_id =order_details.order_id AND order_details.product_id = products.product_id "
+
+- table: employees
+  query: "SELECT employees.employee_id, employees.last_name, employees.first_name, title, title_of_courtesy, birth_date, hire_date, address, city, region, postal_code, country, home_phone FROM employees, orders WHERE orders.order_id > {last_ID} AND orders.employee_id =employees.employee_id "
+

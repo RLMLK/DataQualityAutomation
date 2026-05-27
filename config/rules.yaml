@@ -1,0 +1,108 @@
+- table: orders
+  rules:
+    - name: not_null_order_date
+      type: not_null
+      description: "Order date should not be null"
+      column: order_date
+
+    - name: shipped_after_ordered
+      type: expression
+      description: "The shipping date should be after the ordered date"
+      expression: "shipped_date > order_date"
+
+    - name: required_after_order
+      type: expression
+      description: "The required date should be after the ordered date"
+      expression: "required_date > order_date"
+
+    - name: freight_positive
+      type: range
+      column: freight
+      description: "The freight should be positive"
+      min: 0
+      max: 500
+
+    - name: shipper_present_if_freight_high
+      type: conditional
+      description: "if freight is high the should exist if freight > 100"
+      condition: "freight > 100"
+      then: "ship_via.notnull()"
+
+    - name: customer_id_not_null
+      type: not_null
+      description: "customer id should not be null"
+      column: customer_id
+
+    - name: valid_employee
+      type: not_null
+      description: "Employee ID should not be null"
+      column: employee_id
+
+- table: customers
+  rules:
+    - name: customer_id_not_null
+      type: not_null
+      description: "customer id should not be null"
+      column: customer_id
+
+    - name: company_name_not_null
+      type: not_null
+      description: "Company name should not be null"
+      column: company_name 
+    
+    - name: contact_name_not_null
+      type: not_null
+      description: "Contact name should not be null"
+      column: contact_name 
+
+    - name: contact_title_is_respo
+      type: expression
+      description: "contact should be a Salesperson or the Owner"
+      expression: "contact_title.str.contains('Owner') or contact_title.str.contains('Sales')"
+      column: contact_title
+
+    - name: adress_not_null
+      type: not_null
+      description: "Adress should not be null"
+      column: address  
+
+    - name: county_not_null
+      type: not_null
+      description: "Country should not be null"
+      column: country 
+
+- table: employees 
+  rules: 
+    - name : Last_name_should_not_be_null
+      type: not_null
+      description: "Last name should not be null"
+      column: last_name 
+
+    - name : Fisrt_name_should_not_be_null
+      type: not_null
+      description: "First name should not be null"
+      column: first_name 
+
+    - name : Email_format
+      type: regex
+      description: "Invalid email format"
+      pattern: '^[\w\.-]+@[\w\.-]+\.\w+$'
+
+    - name: Date_Format_Check
+      type: regex
+      column: order_date
+      pattern: "%Y-%m-%d"
+      description: "Invalid date format (expected YYYY-MM-DD)"
+
+- table: products 
+  rules: 
+    - name : Product_name_should_not_be_null
+      type: not_null
+      description: "Product name should not be null"
+      column: product_name 
+
+    - name : product_shound_not_be_free
+      type: range
+      min: 0
+      description: "Product should not be free"
+      column: unit_price

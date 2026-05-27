@@ -1,0 +1,7 @@
+.env
+config/db_config.yaml
+*.log
+__pycache__/
+ecommerce_violations.csv
+automation/last_order_id.txt
+automation/last_run_time.txt
